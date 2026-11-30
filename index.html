@@ -308,7 +308,7 @@
 <dialog class="contact-unavailable-modal" id="contact-unavailable-modal" aria-labelledby="contact-modal-heading"><h3 id="contact-modal-heading">Coming soon</h3><p>Our contact form isn’t available just yet. Please check back soon — we look forward to hearing from you.</p><button type="button" id="contact-modal-close">CLOSE</button></dialog>
 </main>
 <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#top"><img alt="" height="44" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzUgMjAyIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjI3MCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSI+PHBhdGggZD0iTTYxIDE1MCBMODUgNjYgUTkwIDQ1IDExMyA0NSBMMTkzIDQ1IFEyMjYgNDUgMjI2IDc3IFEyMjYgMTA1IDE5NCAxMDUgTDE0NCAxMDUgTDEyOSAxNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxNyIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTEgMTU3IEwxNzAgOTQgUTE3NCA3OCAxOTAgNzggTDI0NSA3OCBRMjc0IDc4IDI3NCAxMDggUTI3NCAxMzcgMjQ0IDEzNyBMMTg1IDEzNyBMMTc5IDE1NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzZGMjFEIiBzdHJva2Utd2lkdGg9IjE3IiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjwvc3ZnPg==" width="44"/><span>PUTTER PRESS</span></a><span>© <span id="year"></span> Putter Press Ltd. All rights reserved.</span><a href="#top">BACK TO TOP ↑</a></div><p class="container legal-note">Putter Press Limited · Registered in England and Wales · Company number 17606137 · Registered office: 27 Old Gloucester Street, Holborn, London, WC1N 3AX · Telephone: <a href="tel:+443330503943">0333 050 3943</a></p><div class="container"><a class="cookie-settings-button" id="cookie-settings" href="#cookie-banner">COOKIE SETTINGS</a></div></footer>
-<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Analytics cookie choices"><h2>Help us improve Putter Press</h2><p>We use optional Google Analytics cookies to understand how people use this website. Analytics will only run if you choose to accept. You can change your choice using Cookie Settings in the footer.</p><div class="cookie-buttons"><button id="cookie-reject" type="button">Reject analytics</button><button class="cookie-accept" id="cookie-accept" type="button">Accept analytics</button></div></div>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Analytics cookie choices" hidden><h2>Help us improve Putter Press</h2><p>We use optional Google Analytics cookies to understand how people use this website. Analytics will only run if you choose to accept. You can change your choice using Cookie Settings in the footer.</p><div class="cookie-buttons"><button id="cookie-reject" type="button">Reject analytics</button><button class="cookie-accept" id="cookie-accept" type="button">Accept analytics</button></div></div>
 <script id="putterpress-cookie-consent">
 (function () {
   'use strict';
@@ -343,12 +343,12 @@
       if (value === 'accepted') beginAnalytics();
       else if (loaded) location.reload();
     }
-    settings.addEventListener('click', function () { banner.hidden = false; });
+    settings.addEventListener('click', function (event) { event.preventDefault(); banner.hidden = false; });
     accept.addEventListener('click', function () { setChoice('accepted'); });
     reject.addEventListener('click', function () { setChoice('rejected'); });
     const choice = getChoice();
     if (choice === 'accepted') beginAnalytics();
-    if (choice === 'accepted' || choice === 'rejected') banner.hidden = (location.hash !== '#cookie-banner');
+    banner.hidden = (choice === 'accepted' || choice === 'rejected') && location.hash !== '#cookie-banner';
   }
   if (document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', initialiseCookies, { once: true });
