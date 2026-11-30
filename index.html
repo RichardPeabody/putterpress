@@ -336,19 +336,28 @@
     function getChoice() {
       try { return localStorage.getItem(key); } catch (e) { return null; }
     }
+    function showBanner() {
+      banner.hidden = false;
+      banner.style.setProperty('display', 'block', 'important');
+    }
+    function hideBanner() {
+      banner.hidden = true;
+      banner.style.setProperty('display', 'none', 'important');
+    }
     function setChoice(value) {
       try { localStorage.setItem(key, value); } catch (e) {}
-      banner.hidden = true;
+      hideBanner();
       if (location.hash === '#cookie-banner') history.replaceState(null, '', location.pathname + location.search);
       if (value === 'accepted') beginAnalytics();
       else if (loaded) location.reload();
     }
-    settings.addEventListener('click', function (event) { event.preventDefault(); banner.hidden = false; });
+    settings.addEventListener('click', function (event) { event.preventDefault(); showBanner(); });
     accept.addEventListener('click', function () { setChoice('accepted'); });
     reject.addEventListener('click', function () { setChoice('rejected'); });
     const choice = getChoice();
     if (choice === 'accepted') beginAnalytics();
-    banner.hidden = (choice === 'accepted' || choice === 'rejected') && location.hash !== '#cookie-banner';
+    if ((choice === 'accepted' || choice === 'rejected') && location.hash !== '#cookie-banner') hideBanner();
+    else showBanner();
   }
   if (document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', initialiseCookies, { once: true });
